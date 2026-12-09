@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/global/SmoothScroll";
 import PageTransition from "@/components/global/PageTransition";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import JsonLd from "@/components/global/JsonLd";
+import LeadAssistant from "@/components/global/LeadAssistant";
 import {
   SITE_URL,
   SITE_NAME,
@@ -102,6 +103,7 @@ export default function RootLayout({ children }) {
               {children}
             </PageTransition>
           </SmoothScroll>
+          <LeadAssistant />
         </LanguageProvider>
       </body>
     </html>

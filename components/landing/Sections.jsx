@@ -4,6 +4,7 @@ import Footer from "@/components/global/Footer";
 import { LanguageOverride } from "@/lib/LanguageContext";
 import { siteContent } from "@/lib/content";
 import RichText from "./RichText";
+import { OpenLeadAssistant } from "@/components/global/LeadAssistant";
 import Reveal from "./Reveal";
 import SmokeOverlay from "./SmokeOverlay";
 
@@ -303,6 +304,9 @@ export function CtaBand({ heading, text }) {
           {heading}
         </h2>
         {text && <p className={`${BODY} max-w-xl`}>{text}</p>}
+        <OpenLeadAssistant className="w-fit flex items-center gap-4 rounded-full bg-[#d4c3b3] text-black px-7 py-3.5 text-[11px] uppercase tracking-[0.25em] hover:bg-white transition-colors">
+          answer 5 quick questions <span aria-hidden="true">→</span>
+        </OpenLeadAssistant>
         <ContactLinks className="pt-4" />
       </div>
     </section>
