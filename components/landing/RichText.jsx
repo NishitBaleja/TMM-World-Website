@@ -5,7 +5,7 @@ import { getInsight, INSIGHTS } from "@/lib/insights";
 
 // Internal links only render when the target page exists, so unpublished
 // pages never produce 404 links.
-const STATIC_PATHS = new Set(["/", "/expertise", "/company"]);
+const STATIC_PATHS = new Set(["/", "/services", "/company"]);
 function pageExists(href) {
   const path = href.split("#")[0].split("?")[0];
   if (path === "/insights") return INSIGHTS.length > 0;

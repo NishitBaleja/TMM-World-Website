@@ -105,7 +105,7 @@ export default function Footer() {
                   <Link href="/#philosophy" className="hover:text-white transition-colors">{content.ui.philosophy}</Link>
                 </li>
                 <li>
-                  <Link href="/expertise" className="hover:text-white transition-colors">{content.ui.expertise}</Link>
+                  <Link href="/services" className="hover:text-white transition-colors">{content.ui.services}</Link>
                 </li>
                 {INSIGHTS_LIVE && (
                   <li>

@@ -361,7 +361,7 @@ export default function Projects() {
                 </p>
                 <div className="pt-4 relative group w-fit">
                   <a
-                    href="/expertise"
+                    href="/services"
                     className="font-serif text-sm lg:text-base text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors pb-1 lowercase block relative"
                   >
                     {content.ui.viewAllExpertise}
@@ -453,7 +453,7 @@ export default function Projects() {
               </p>
               <div className="pt-2 relative group w-fit">
                 <a
-                  href="/expertise"
+                  href="/services"
                   className="font-serif text-xs text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors pb-1 lowercase block relative"
                 >
                   {content.ui.viewAllExpertise}

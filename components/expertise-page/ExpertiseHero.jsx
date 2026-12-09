@@ -85,7 +85,7 @@ export default function ExpertiseHero() {
         ref={heroRef}
         id="expertise-hero"
         className="relative w-full h-screen flex flex-col justify-end pb-12 px-12 sm:pl-32 sm:pr-24 lg:pl-[16vw] lg:pr-36 mb-[15vh]"
-        aria-label="Expertise Page Hero Header"
+        aria-label="Services"
       >
         {/* Smoke Video Overlay */}
         <video
@@ -103,20 +103,20 @@ export default function ExpertiseHero() {
           className="reveal-hero absolute left-4 sm:left-10 lg:left-14 top-48 text-[10px] uppercase tracking-[0.3em] text-white font-medium select-none pointer-events-none"
           style={{ writingMode: "vertical-lr" }}
         >
-          {content.ui.expertise}
+          {content.servicesPage.label}
         </div>
 
         {/* Hero Main Content */}
         <div className="hero-content-wrapper pl-4 sm:pl-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-0 lg:translate-y-[8vh]">
           <div className="lg:col-span-7 flex flex-col gap-4">
             <h1 className="reveal-hero font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#e6e4e2] leading-[1.1] font-light lowercase select-none webgl-distort-text">
-              {content.ui.ourExpertiseCapabilities}
+              {content.servicesPage.heading}
             </h1>
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-6 text-left max-w-md lg:pt-36 lg:translate-y-[15vh]">
             <p className="reveal-hero text-xs sm:text-sm leading-relaxed text-[#908e8b] font-light">
-              {content.ui.methodologyDescription}
+              {content.servicesPage.intro}
             </p>
           </div>
         </div>

@@ -4,7 +4,7 @@ const nextConfig = {
   // Short, guessable URLs point at the real pages.
   async redirects() {
     return [
-      { source: "/services", destination: "/expertise", permanent: true },
+      { source: "/expertise", destination: "/services", permanent: true },
       { source: "/ahmedabad", destination: "/marketing-agency-in-ahmedabad", permanent: true },
       { source: "/blog", destination: "/insights", permanent: true },
     ];

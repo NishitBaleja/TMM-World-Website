@@ -7,6 +7,8 @@ import { INSIGHTS_LIVE } from "@/lib/landing/links";
 
 export default function Navbar({ showLanguagePicker = true }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [displayText, setDisplayText] = useState("");
@@ -175,7 +177,11 @@ export default function Navbar({ showLanguagePicker = true }) {
 
           {/* Menu Button with Dot and Strikethrough Hover */}
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => {
+              setIsMenuOpen(!isMenuOpen);
+              setServicesOpen(false);
+              setMobileServicesOpen(false);
+            }}
             className="flex flex-col items-center gap-2 text-white z-50 relative focus:outline-none cursor-pointer group"
             aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMenuOpen}
@@ -203,11 +209,11 @@ export default function Navbar({ showLanguagePicker = true }) {
           <div className="h-full" />
         </div>
 
-        <div className="relative flex flex-col md:flex-row justify-start items-start mt-12 w-full max-w-7xl mx-auto h-full gap-16 md:gap-[16vw]">
-          <nav className="flex flex-col gap-8 md:gap-12 text-left z-10" aria-label="Main Navigation">
+        <div className="relative flex flex-col md:flex-row justify-start items-start mt-12 w-full max-w-7xl mx-auto h-full gap-16 md:gap-[10vw]">
+          <nav className="flex flex-col gap-8 md:gap-12 text-left z-10 shrink-0" aria-label="Main Navigation">
 
             {/* HOME SECTION */}
-            <div className="flex flex-col gap-4 md:gap-6">
+            <div className="flex flex-col gap-4 md:gap-6" onMouseEnter={() => setServicesOpen(false)} onFocus={() => setServicesOpen(false)}>
               <Link
                 href="/"
                 onClick={() => setIsMenuOpen(false)}
@@ -220,23 +226,67 @@ export default function Navbar({ showLanguagePicker = true }) {
               </Link>
             </div>
             
-            {/* EXPERTISE SECTION */}
-            <div className="flex flex-col gap-4 md:gap-6">
-              <Link
-                href="/expertise"
-                onClick={() => setIsMenuOpen(false)}
-                className="font-serif text-4xl md:text-6xl text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors uppercase block relative group w-fit"
-              >
-                <span className="inline-block relative">
-                  {content.ui.expertise}
-                  <span className="absolute left-0 top-1/2 w-full h-[2px] bg-[#d4c3b3] scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                </span>
-              </Link>
+            {/* SERVICES SECTION: hover (desktop) or + (mobile) reveals every service */}
+            <div
+              className="flex flex-col gap-4 md:gap-6"
+              onMouseEnter={() => setServicesOpen(true)}
+              onFocus={() => setServicesOpen(true)}
+            >
+              <div className="flex items-center gap-5">
+                <Link
+                  href="/services"
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-haspopup="true"
+                  aria-expanded={servicesOpen}
+                  className={`font-serif text-4xl md:text-6xl hover:text-[#d4c3b3] transition-colors uppercase block relative group w-fit ${servicesOpen ? "md:text-[#d4c3b3]" : "text-[#e6e4e2]"}`}
+                >
+                  <span className="inline-block relative">
+                    {content.ui.services}
+                    <span className="absolute left-0 top-1/2 w-full h-[2px] bg-[#d4c3b3] scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((v) => !v)}
+                  className="md:hidden w-9 h-9 flex items-center justify-center border border-white/15 rounded-full text-[#e6e4e2] text-lg leading-none"
+                  aria-label={mobileServicesOpen ? "Hide services" : "Show all services"}
+                  aria-expanded={mobileServicesOpen}
+                >
+                  {mobileServicesOpen ? "−" : "+"}
+                </button>
+              </div>
+
+              {/* Mobile list */}
+              {mobileServicesOpen && (
+                <ul className="md:hidden flex flex-col gap-3 pl-1">
+                  {content.servicesPage.groups.map((g) => (
+                    <li key={g.id}>
+                      <Link
+                        href={g.detailHref}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-baseline gap-3 text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors"
+                      >
+                        <span className="font-mono text-[10px] text-[#908e8b]">{g.num}</span>
+                        <span className="font-serif text-xl lowercase">{g.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                  <li className="pt-1">
+                    <Link
+                      href="/services"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-[10px] uppercase tracking-[0.25em] text-[#908e8b] hover:text-white transition-colors"
+                    >
+                      {content.servicesPage.allServices} →
+                    </Link>
+                  </li>
+                </ul>
+              )}
             </div>
 
             {/* INSIGHTS SECTION */}
             {INSIGHTS_LIVE && (
-            <div className="flex flex-col gap-4 md:gap-6">
+            <div className="flex flex-col gap-4 md:gap-6" onMouseEnter={() => setServicesOpen(false)} onFocus={() => setServicesOpen(false)}>
               <Link
                 href="/insights"
                 onClick={() => setIsMenuOpen(false)}
@@ -251,7 +301,7 @@ export default function Navbar({ showLanguagePicker = true }) {
             )}
 
             {/* COMPANY SECTION */}
-            <div>
+            <div onMouseEnter={() => setServicesOpen(false)} onFocus={() => setServicesOpen(false)}>
               <Link
                 href="/company"
                 onClick={() => setIsMenuOpen(false)}
@@ -265,27 +315,105 @@ export default function Navbar({ showLanguagePicker = true }) {
             </div>
           </nav>
 
-          {/* Right Column: Timezones & Address */}
-          <div className="flex flex-col gap-10 text-left z-10 max-w-xl md:pt-4">
-            {/* Clocks Row */}
-            <div className="flex flex-col sm:flex-row gap-12 sm:gap-16">
-              <div className="flex flex-col gap-3">
-                <span className="text-[#908e8b] text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.newDelhi.title}</span>
-                <span className="font-mono text-2xl sm:text-3xl md:text-4xl text-[#e6e4e2] font-extralight select-none tracking-widest leading-none">{delhiTime}</span>
+          {/* Right Column: clocks & address, or the services panel while SERVICES is hovered */}
+          <div className="relative z-10 flex-1 min-w-0 md:pt-4">
+            <div
+              className={`flex flex-col gap-10 text-left max-w-xl transition-opacity duration-500 ${servicesOpen ? "md:opacity-0 md:pointer-events-none" : "opacity-100"}`}
+              aria-hidden={servicesOpen}
+            >
+              {/* Clocks Row */}
+              <div className="flex flex-col sm:flex-row gap-12 sm:gap-16">
+                <div className="flex flex-col gap-3">
+                  <span className="text-[#908e8b] text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.newDelhi.title}</span>
+                  <span className="font-mono text-2xl sm:text-3xl md:text-4xl text-[#e6e4e2] font-extralight select-none tracking-widest leading-none">{delhiTime}</span>
+                </div>
+                <div className="flex flex-col gap-3">
+                  <span className="text-[#908e8b] text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.newYork.title}</span>
+                  <span className="font-mono text-2xl sm:text-3xl md:text-4xl text-[#e6e4e2] font-extralight select-none tracking-widest leading-none">{newYorkTime}</span>
+                </div>
               </div>
-              <div className="flex flex-col gap-3">
-                <span className="text-[#908e8b] text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.newYork.title}</span>
-                <span className="font-mono text-2xl sm:text-3xl md:text-4xl text-[#e6e4e2] font-extralight select-none tracking-widest leading-none">{newYorkTime}</span>
+
+              {/* Address Row (below timezones) */}
+              <div className="flex flex-col gap-3 border-t border-white/10 pt-8 max-w-md">
+                <span className="text-white/20 select-none text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.gujarat.title}</span>
+                <p className="normal-case leading-relaxed font-sans font-light text-sm sm:text-base md:text-lg text-[#e6e4e2] max-w-[320px]">
+                  {content.global.addresses.gujarat.line1},<br />
+                  {content.global.addresses.gujarat.line2}
+                </p>
               </div>
             </div>
 
-            {/* Address Row (below timezones) */}
-            <div className="flex flex-col gap-3 border-t border-white/10 pt-8 max-w-md">
-              <span className="text-white/20 select-none text-[10px] tracking-[0.25em] uppercase font-semibold">{content.global.addresses.gujarat.title}</span>
-              <p className="normal-case leading-relaxed font-sans font-light text-sm sm:text-base md:text-lg text-[#e6e4e2] max-w-[320px]">
-                {content.global.addresses.gujarat.line1},<br />
-                {content.global.addresses.gujarat.line2}
-              </p>
+            {/* Services panel (desktop) */}
+            <div
+              data-lenis-prevent
+              className={`hidden md:block absolute inset-x-0 top-0 md:pt-4 max-h-[calc(100vh-300px)] overflow-y-auto transition-all duration-500 ${servicesOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
+              aria-hidden={!servicesOpen}
+            >
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-8">
+                {content.servicesPage.groups.map((g) => (
+                  <div key={g.id} className="flex flex-col gap-3">
+                    <Link
+                      href={g.detailHref}
+                      onClick={() => setIsMenuOpen(false)}
+                      tabIndex={servicesOpen ? 0 : -1}
+                      className="group flex items-baseline gap-3 text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors"
+                    >
+                      <span className="font-mono text-[10px] text-[#908e8b]">{g.num}</span>
+                      <span className="relative font-serif text-lg lowercase leading-tight">
+                        {g.name}
+                        <span className="absolute left-0 top-1/2 w-full h-[1px] bg-[#d4c3b3] scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                      </span>
+                    </Link>
+                    <ul className="flex flex-col gap-1 border-l border-white/10 pl-4 ml-1">
+                      {g.items.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setIsMenuOpen(false)}
+                            tabIndex={servicesOpen ? 0 : -1}
+                            className="text-[13px] leading-6 text-[#908e8b] hover:text-white transition-colors lowercase"
+                          >
+                            {item.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href="/services#industries"
+                    onClick={() => setIsMenuOpen(false)}
+                    tabIndex={servicesOpen ? 0 : -1}
+                    className="flex items-baseline gap-3 text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors"
+                  >
+                    <span className="font-mono text-[10px] text-[#908e8b]">06</span>
+                    <span className="font-serif text-lg lowercase leading-tight">{content.servicesPage.industriesLabel}</span>
+                  </Link>
+                  <ul className="flex flex-col gap-1 border-l border-white/10 pl-4 ml-1">
+                    {content.servicesPage.industries.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setIsMenuOpen(false)}
+                          tabIndex={servicesOpen ? 0 : -1}
+                          className="text-[13px] leading-6 text-[#908e8b] hover:text-white transition-colors lowercase"
+                        >
+                          {item.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <Link
+                href="/services"
+                onClick={() => setIsMenuOpen(false)}
+                tabIndex={servicesOpen ? 0 : -1}
+                className="inline-block mt-8 text-[10px] uppercase tracking-[0.25em] text-[#908e8b] hover:text-white transition-colors"
+              >
+                {content.servicesPage.allServices} →
+              </Link>
             </div>
           </div>
         </div>

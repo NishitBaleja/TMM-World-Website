@@ -7,7 +7,7 @@ export default function sitemap() {
 
   const corePages = [
     { path: "", priority: 1.0 },
-    { path: "/expertise", priority: 0.9 },
+    { path: "/services", priority: 0.9 },
     { path: "/company", priority: 0.8 },
     ...(INSIGHTS.length ? [{ path: "/insights", priority: 0.7 }] : []),
     ...SERVICE_IDS.map((id) => ({ path: `/services/${id}`, priority: 0.9 })),

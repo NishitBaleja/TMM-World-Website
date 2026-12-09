@@ -55,7 +55,7 @@ export function GET() {
     "## Pages",
     "",
     `- [Home](${SITE_URL}/): Overview of TMMWORLD, its philosophy, services and FAQs`,
-    `- [Expertise](${SITE_URL}/expertise): Core disciplines and methodology`,
+    `- [Services](${SITE_URL}/services): Every service TMMWORLD offers, grouped by discipline`,
     ...(INSIGHT_GROUPS.some((g) => g.articles.length)
       ? [`- [Insights](${SITE_URL}/insights): Guides on branding, personal branding and marketing`]
       : []),

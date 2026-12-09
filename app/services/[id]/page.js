@@ -51,7 +51,7 @@ export default async function ServiceDetailPage({ params }) {
     faqSchema(getServiceFaqs(siteContent, id), url),
     breadcrumbSchema([
       { name: "Home", url: SITE_URL },
-      { name: "Expertise", url: `${SITE_URL}/expertise` },
+      { name: "Services", url: `${SITE_URL}/services` },
       { name: service.name, url },
     ])
   );
