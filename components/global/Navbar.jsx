@@ -3,8 +3,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 import { useLanguage } from "@/lib/LanguageContext";
+import { INSIGHTS_LIVE } from "@/lib/landing/links";
 
-export default function Navbar() {
+export default function Navbar({ showLanguagePicker = true }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -52,7 +53,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 50);
 
       // Section indicator scroll detection
-      const sections = ["hero", "philosophy", "expertise", "company"];
+      const sections = ["hero", "philosophy", "expertise", "capabilities", "company"];
       let currentSection = "hero";
       const triggerPoint = window.innerHeight * 0.4; // 40% of viewport height
 
@@ -90,6 +91,7 @@ export default function Navbar() {
     const labels = {
       philosophy: content.ui.philosophy,
       expertise: content.ui.expertise,
+      capabilities: content.ui.capabilities,
       company: content.ui.company,
     };
     const newLabel = labels[activeSection] || activeSection;
@@ -123,6 +125,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-32 font-sans text-xs uppercase tracking-[0.2em]">
           {/* Language Picker with Dots (Active Only) */}
+          {showLanguagePicker && (
           <div className="flex items-start gap-3.5 text-muted select-none text-[10px] tracking-[0.25em]" role="group" aria-label="Language selection">
             {/* EN */}
             <button
@@ -168,6 +171,7 @@ export default function Navbar() {
               </span>
             </button>
           </div>
+          )}
 
           {/* Menu Button with Dot and Strikethrough Hover */}
           <button
@@ -229,6 +233,22 @@ export default function Navbar() {
                 </span>
               </Link>
             </div>
+
+            {/* INSIGHTS SECTION */}
+            {INSIGHTS_LIVE && (
+            <div className="flex flex-col gap-4 md:gap-6">
+              <Link
+                href="/insights"
+                onClick={() => setIsMenuOpen(false)}
+                className="font-serif text-4xl md:text-6xl text-[#e6e4e2] hover:text-[#d4c3b3] transition-colors uppercase block relative group w-fit"
+              >
+                <span className="inline-block relative">
+                  {content.ui.insights}
+                  <span className="absolute left-0 top-1/2 w-full h-[2px] bg-[#d4c3b3] scale-x-0 origin-left transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                </span>
+              </Link>
+            </div>
+            )}
 
             {/* COMPANY SECTION */}
             <div>

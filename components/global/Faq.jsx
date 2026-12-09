@@ -5,9 +5,10 @@ import { getHomeFaqs, getServiceFaqs } from "@/lib/faq";
 
 // Visible FAQ section. Uses native <details> so answers are in the HTML for
 // crawlers and AI answer engines, and work without JavaScript.
-export default function Faq({ serviceId, className = "" }) {
+// Pass `items` (and optionally `heading`) to show page-specific questions.
+export default function Faq({ serviceId, items, heading, className = "" }) {
   const { content } = useLanguage();
-  const faqs = serviceId ? getServiceFaqs(content, serviceId) : getHomeFaqs(content);
+  const faqs = items || (serviceId ? getServiceFaqs(content, serviceId) : getHomeFaqs(content));
   if (!faqs?.length) return null;
 
   return (
@@ -25,7 +26,7 @@ export default function Faq({ serviceId, className = "" }) {
             id="faq-heading"
             className="font-serif text-3xl md:text-4xl text-[#e6e4e2] font-light lowercase"
           >
-            {content.ui.faqHeading}
+            {heading || content.ui.faqHeading}
           </h2>
         </div>
 

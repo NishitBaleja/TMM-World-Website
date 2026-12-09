@@ -8,6 +8,8 @@ import {
   SITE_NAME,
   BUSINESS,
   KEYWORDS,
+  HOME_TITLE,
+  HOME_DESCRIPTION,
   graph,
   organizationSchema,
   founderSchema,
@@ -18,10 +20,10 @@ import {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
+    default: HOME_TITLE,
     template: "%s | TMMWORLD",
   },
-  description: BUSINESS.description,
+  description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: KEYWORDS,
   authors: [{ name: BUSINESS.founder, url: `${SITE_URL}/company` }],
@@ -52,8 +54,8 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
-    description: BUSINESS.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_IN",
@@ -62,8 +64,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
-    description: BUSINESS.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
   // Local / geo signals
   other: {

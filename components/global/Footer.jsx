@@ -6,6 +6,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { useLanguage } from "@/lib/LanguageContext";
 import LanguageFadeWrapper from "@/components/global/LanguageFadeWrapper";
+import { AHMEDABAD_FOOTER_LINKS, INSIGHTS_LIVE } from "@/lib/landing/links";
 
 export default function Footer() {
   const { content } = useLanguage();
@@ -101,13 +102,18 @@ export default function Footer() {
                   <Link href="/" className="hover:text-white transition-colors">{content.ui.home}</Link>
                 </li>
                 <li>
-                  <a href="#philosophy" className="hover:text-white transition-colors">{content.ui.philosophy}</a>
+                  <Link href="/#philosophy" className="hover:text-white transition-colors">{content.ui.philosophy}</Link>
                 </li>
                 <li>
                   <Link href="/expertise" className="hover:text-white transition-colors">{content.ui.expertise}</Link>
                 </li>
+                {INSIGHTS_LIVE && (
+                  <li>
+                    <Link href="/insights" className="hover:text-white transition-colors">{content.ui.insights}</Link>
+                  </li>
+                )}
                 <li>
-                  <a href="#company" className="hover:text-white transition-colors">{content.ui.company}</a>
+                  <Link href="/company" className="hover:text-white transition-colors">{content.ui.company}</Link>
                 </li>
               </ul>
             </nav>
@@ -168,6 +174,23 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
+          {/* Ahmedabad: keyword links to the city service pages */}
+          <nav
+            className="footer-reveal flex flex-col gap-5 border-t border-white/5 pt-10 text-[10px] uppercase tracking-[0.2em] text-[#908e8b]"
+            aria-label="Services in Ahmedabad"
+          >
+            <span className="text-white/20 select-none">{content.ui.servingAhmedabad}</span>
+            <ul className="flex flex-wrap gap-x-8 gap-y-3 font-medium">
+              {AHMEDABAD_FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white transition-colors lowercase">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Bottom Footer: Copyright, Clocks, Back to Top */}
           <div className="footer-reveal flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pt-8 text-[9px] uppercase tracking-[0.25em] text-[#908e8b]">
