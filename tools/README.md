@@ -11,11 +11,22 @@ Nothing is sent automatically. A person reviews every lead and every message.
 
 ## 1. Email website enquiries to admin@tmm-world.com (required)
 
-Set up **one** of the two options below. Until one is set up, the assistant cannot send by itself, so it shows the visitor an "email admin@tmm-world.com" button with their answers already filled in.
+Set up **one** of the options below. Until one is set up, the assistant cannot send by itself, so it shows the visitor an "email admin@tmm-world.com" button with their answers already filled in.
+
+### Option Z: Zoho Mail SMTP (simplest: admin@tmm-world.com already runs on Zoho)
+1. In Zoho Mail, open Settings › Mail Accounts › IMAP/POP/SMTP and make sure SMTP access is on.
+2. Open Zoho Accounts (accounts.zoho.in) › Security › App Passwords › Generate New Password. Name it "website" and copy the password.
+3. In Vercel, open Project › Settings › Environment Variables (Production) and add:
+   - `SMTP_USER` = `admin@tmm-world.com`
+   - `SMTP_PASS` = the app password from step 2
+   - optional: `SMTP_HOST` (default `smtp.zoho.in`), `SMTP_PORT` (default `465`), `LEAD_NOTIFY_EMAIL` (default `admin@tmm-world.com`)
+4. Redeploy. Enquiries arrive from "TMMWORLD Website", and replying goes straight to the visitor.
+
+The DNS for tmm-world.com is managed in **Vercel** (nameservers ns1/ns2.vercel-dns.com), not GoDaddy, so Option A's DNS records also go in Vercel › Domains.
 
 ### Option A: Resend (recommended, emails arrive within seconds)
 1. Sign up at resend.com (the free plan covers a small agency's enquiries).
-2. Open Domains › Add domain › `tmm-world.com`. Add the DNS records it shows wherever the domain's DNS is managed, then wait for "Verified".
+2. Open Domains › Add domain › `tmm-world.com`. Add the DNS records it shows in Vercel › Domains › tmm-world.com, then wait for "Verified".
 3. Open API Keys › Create API key.
 4. In Vercel, open Project › Settings › Environment Variables and add:
    - `RESEND_API_KEY` = the key from step 3
