@@ -26,14 +26,17 @@ const COPY = {
     city: "city",
     phone: "phone / whatsapp",
     email: "email",
+    contactHint: "add a phone number or email so we can reply *",
     note: "anything else we should know?",
     next: "next",
     back: "back",
     review: "review",
     summary: "your enquiry",
-    sendWhatsapp: "send on whatsapp",
-    sendEmail: "send by email instead",
-    done: "thank you. if whatsapp didn't open, use email or message +91 63528 67550.",
+    send: "send enquiry",
+    sending: "sending…",
+    done: "thank you. your enquiry has reached our team and we will get back to you personally.",
+    failed: "we couldn't send it automatically. please email it to us instead, your answers are already filled in:",
+    sendEmail: "email admin@tmm-world.com",
     restart: "start again",
     close: "close",
     privacy: "We only use these details to reply to your enquiry.",
@@ -55,20 +58,24 @@ const COPY = {
     city: "ville",
     phone: "téléphone / whatsapp",
     email: "email",
+    contactHint: "ajoutez un téléphone ou un email pour que nous puissions répondre *",
     note: "autre chose à nous dire ?",
     next: "suivant",
     back: "retour",
     review: "vérifier",
     summary: "votre demande",
-    sendWhatsapp: "envoyer sur whatsapp",
-    sendEmail: "envoyer par email",
-    done: "merci. si whatsapp ne s'est pas ouvert, utilisez l'email ou écrivez au +91 63528 67550.",
+    send: "envoyer la demande",
+    sending: "envoi…",
+    done: "merci. votre demande est bien arrivée et nous vous répondrons personnellement.",
+    failed: "l'envoi automatique a échoué. envoyez-la-nous par email, vos réponses sont déjà remplies :",
+    sendEmail: "écrire à admin@tmm-world.com",
     restart: "recommencer",
     close: "fermer",
     privacy: "Ces informations servent uniquement à répondre à votre demande.",
   },
 };
 
+const ADMIN_EMAIL = "admin@tmm-world.com";
 const ORDER = ["services", "profile", "budget", "timeline", "details", "summary"];
 const EMPTY = { services: [], profile: "", budget: "", timeline: "", name: "", business: "", city: "", phone: "", email: "", note: "", website: "" };
 
@@ -77,13 +84,15 @@ const INPUT =
   "w-full bg-transparent border-b border-white/15 focus:border-[#d4c3b3] outline-none py-2 text-sm text-[#e6e4e2] placeholder:text-[#908e8b]/70 transition-colors";
 
 export default function LeadAssistant() {
-  const { language, content } = useLanguage();
+  const { language } = useLanguage();
   const t = COPY[language] || COPY.en;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [lead, setLead] = useState(EMPTY);
-  const [sent, setSent] = useState(false);
+  // idle | sending | sent | failed
+  const [status, setStatus] = useState("idle");
+  const sent = status === "sent" || status === "failed";
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -104,7 +113,7 @@ export default function LeadAssistant() {
 
   const canContinue =
     current === "services" ? lead.services.length > 0 :
-    current === "details" ? lead.name.trim().length > 1 :
+    current === "details" ? lead.name.trim().length > 1 && (lead.phone.trim().length >= 6 || /\S+@\S+\.\S+/.test(lead.email)) :
     current === "summary" ? true :
     Boolean(lead[current]);
 
@@ -119,25 +128,29 @@ export default function LeadAssistant() {
     setTimeout(() => setStep((s) => Math.min(s + 1, ORDER.length - 1)), 180);
   };
 
-  const record = (channel) => {
+  const submit = async () => {
+    setStatus("sending");
     try {
-      const body = JSON.stringify({ ...payload, channel });
-      if (navigator.sendBeacon) navigator.sendBeacon("/api/lead", new Blob([body], { type: "application/json" }));
-      else fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true });
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      setStatus(res.ok && data.delivered ? "sent" : "failed");
     } catch {
-      // Recording is best-effort; the enquiry itself goes by WhatsApp or email.
+      setStatus("failed");
     }
   };
 
-  const whatsappHref = `${content.global.socials.whatsapp}?text=${encodeURIComponent(message)}`;
-  const emailHref = `mailto:${content.global.contactEmail}?subject=${encodeURIComponent(
+  const emailHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(
     `New project enquiry: ${lead.business || lead.name}`
   )}&body=${encodeURIComponent(message)}`;
 
   const restart = () => {
     setLead(EMPTY);
     setStep(0);
-    setSent(false);
+    setStatus("idle");
   };
 
   return (
@@ -191,15 +204,19 @@ export default function LeadAssistant() {
         <div className="px-6 py-6 flex flex-col gap-5">
           {sent ? (
             <div className="flex flex-col gap-5">
-              <p className="text-sm text-[#e6e4e2] leading-relaxed">{t.done}</p>
-              <div className="flex gap-6">
-                <a href={emailHref} className="text-[10px] uppercase tracking-[0.25em] text-[#d4c3b3] hover:text-white transition-colors">
+              <p className="text-sm text-[#e6e4e2] leading-relaxed">{status === "sent" ? t.done : t.failed}</p>
+              {status === "failed" && (
+                <a
+                  href={emailHref}
+                  className="flex items-center justify-between rounded-full bg-[#d4c3b3] text-black px-6 py-3 text-[11px] uppercase tracking-[0.25em] hover:bg-white transition-colors"
+                >
                   {t.sendEmail}
+                  <span aria-hidden="true">→</span>
                 </a>
-                <button type="button" onClick={restart} className="text-[10px] uppercase tracking-[0.25em] text-[#908e8b] hover:text-white transition-colors">
-                  {t.restart}
-                </button>
-              </div>
+              )}
+              <button type="button" onClick={restart} className="w-fit text-[10px] uppercase tracking-[0.25em] text-[#908e8b] hover:text-white transition-colors">
+                {t.restart}
+              </button>
             </div>
           ) : (
             <>
@@ -269,6 +286,7 @@ export default function LeadAssistant() {
                   <textarea className={`${INPUT} resize-none`} rows={2} placeholder={t.note} value={lead.note} onChange={(e) => set("note", e.target.value)} maxLength={600} />
                   {/* Honeypot: hidden from people, filled by bots */}
                   <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={lead.website} onChange={(e) => set("website", e.target.value)} />
+                  <p className="text-[11px] text-[#908e8b]">{t.contactHint}</p>
                   <p className="text-[11px] text-[#908e8b]">{t.privacy}</p>
                   <button type="submit" className="hidden" />
                 </form>
@@ -277,29 +295,15 @@ export default function LeadAssistant() {
               {current === "summary" && (
                 <div className="flex flex-col gap-5">
                   <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#908e8b] border-l border-white/10 pl-4">{message}</pre>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      record("whatsapp");
-                      setSent(true);
-                    }}
-                    className="flex items-center justify-between rounded-full bg-[#d4c3b3] text-black px-6 py-3 text-[11px] uppercase tracking-[0.25em] hover:bg-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={submit}
+                    disabled={status === "sending"}
+                    className="flex items-center justify-between rounded-full bg-[#d4c3b3] text-black px-6 py-3 text-[11px] uppercase tracking-[0.25em] hover:bg-white disabled:opacity-60 disabled:cursor-wait transition-colors"
                   >
-                    {t.sendWhatsapp}
+                    {status === "sending" ? t.sending : t.send}
                     <span aria-hidden="true">→</span>
-                  </a>
-                  <a
-                    href={emailHref}
-                    onClick={() => {
-                      record("email");
-                      setSent(true);
-                    }}
-                    className="text-center text-[10px] uppercase tracking-[0.25em] text-[#908e8b] hover:text-white transition-colors"
-                  >
-                    {t.sendEmail}
-                  </a>
+                  </button>
                 </div>
               )}
 

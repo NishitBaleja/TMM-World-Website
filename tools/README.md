@@ -2,23 +2,34 @@
 
 Two parts:
 
-1. **Website lead assistant.** It is live on every page as the "start a project" button. It asks five questions, then sends the visitor's answers to the studio's WhatsApp, or by email. Code: `components/global/LeadAssistant.jsx`, `app/api/lead/route.js`.
+1. **Website lead assistant.** It is live on every page as the "start a project" button. It asks five questions and emails the enquiry straight to **admin@tmm-world.com**, with the lead score in the subject. Code: `components/global/LeadAssistant.jsx`, `app/api/lead/route.js`.
 2. **Lead finder.** It finds Ahmedabad businesses that need branding, marketing or a website. It checks each business's public website for problems, and writes a scored CSV with a draft first message for every business. Code: `tools/lead-finder/`.
 
 Nothing is sent automatically. A person reviews every lead and every message.
 
 ---
 
-## 1. Save website enquiries to a Google Sheet (optional, 5 minutes)
+## 1. Email website enquiries to admin@tmm-world.com (required)
 
-Enquiries already reach the studio on WhatsApp or email. Doing this also keeps a scored record of every enquiry in a sheet.
+Set up **one** of the two options below. Until one is set up, the assistant cannot send by itself, so it shows the visitor an "email admin@tmm-world.com" button with their answers already filled in.
 
+### Option A: Resend (recommended, emails arrive within seconds)
+1. Sign up at resend.com (the free plan covers a small agency's enquiries).
+2. Open Domains › Add domain › `tmm-world.com`. Add the DNS records it shows wherever the domain's DNS is managed, then wait for "Verified".
+3. Open API Keys › Create API key.
+4. In Vercel, open Project › Settings › Environment Variables and add:
+   - `RESEND_API_KEY` = the key from step 3
+   - optional: `LEAD_FROM_EMAIL` (default `TMMWORLD Website <leads@tmm-world.com>`)
+   - optional: `LEAD_NOTIFY_EMAIL` (default `admin@tmm-world.com`; separate several addresses with commas)
+5. Redeploy. Replying to the email goes straight to the visitor, if they gave an email address.
+
+### Option B: Google Sheet + Gmail (no DNS needed, also keeps a sheet of every lead)
 1. Create a Google Sheet, then open Extensions › Apps Script.
-2. Paste in `tools/lead-sheet/apps-script.gs`. To get an email alert for hot leads, fill in `NOTIFY_EMAIL`.
+2. Paste in `tools/lead-sheet/apps-script.gs`. `NOTIFY_EMAIL` is already set to admin@tmm-world.com.
 3. Choose Deploy › New deployment › Web app, with "Execute as: Me" and "Who has access: Anyone". Copy the URL it gives you.
-4. In Vercel, open Project › Settings › Environment Variables. Add `LEAD_WEBHOOK_URL` with the URL from step 3, then redeploy.
+4. In Vercel, add `LEAD_WEBHOOK_URL` with the URL from step 3, then redeploy.
 
-Each lead is scored **hot / warm / cool** from its budget, timeline and services. Personal branding gets a small bonus.
+You can use both options together. Each lead is scored **hot / warm / cool** from its budget, timeline and services. Personal branding gets a small bonus.
 
 ## 2. Lead finder
 
