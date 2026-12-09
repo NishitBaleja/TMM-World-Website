@@ -66,7 +66,7 @@ export default function CustomLoader() {
     <div className="loader-container fixed inset-0 z-[9999] bg-[#080808] select-none pointer-events-auto w-full h-screen flex items-center justify-start px-16 sm:px-32 md:px-[20vw] lg:px-[25vw]">
       {/* Text Container aligned exactly like Hero section */}
       <div className="relative z-10 max-w-4xl mt-12 md:mt-24 select-none text-left">
-        <h1 className="font-serif text-[13px] sm:text-sm md:text-[15px] text-[#e6e4e2] leading-[1.4] font-light tracking-wide max-w-md">
+        <p aria-hidden="true" className="font-serif text-[13px] sm:text-sm md:text-[15px] text-[#e6e4e2] leading-[1.4] font-light tracking-wide max-w-md">
           {text.split("").map((char, index) => (
             <span
               key={index}
@@ -80,7 +80,7 @@ export default function CustomLoader() {
               {char}
             </span>
           ))}
-        </h1>
+        </p>
 
         {/* Reduced size Percentage Loader absolute-positioned to prevent layout shifts */}
         <div className="loader-progress-container absolute left-0 top-28 md:top-36 select-none flex items-baseline font-mono text-[10px] md:text-[11px] text-[#908e8b]/60 font-light tracking-widest pl-0.5">

@@ -1,17 +1,19 @@
+import { SITE_URL, SERVICE_IDS } from "@/lib/seo";
+
 export default function sitemap() {
-  const baseUrl = "https://tmm-world.com";
+  const lastModified = new Date();
 
-  // Static routes
-  const routes = [
-    "",
-    "/company",
-    "/expertise",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
+  const pages = [
+    { path: "", priority: 1.0 },
+    { path: "/expertise", priority: 0.9 },
+    { path: "/company", priority: 0.8 },
+    ...SERVICE_IDS.map((id) => ({ path: `/services/${id}`, priority: 0.9 })),
+  ];
+
+  return pages.map(({ path, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
     changeFrequency: "monthly",
-    priority: route === "" ? 1.0 : 0.8,
+    priority,
   }));
-
-  return routes;
 }

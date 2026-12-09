@@ -7,6 +7,7 @@ import Footer from "@/components/global/Footer";
 import { useLanguage } from "@/lib/LanguageContext";
 import LanguageFadeWrapper from "@/components/global/LanguageFadeWrapper";
 import Link from "next/link";
+import Faq from "@/components/global/Faq";
 
 export default function ServicePageClient({ serviceId }) {
   const { content } = useLanguage();
@@ -129,6 +130,8 @@ export default function ServicePageClient({ serviceId }) {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{ backgroundImage: `url(${details.images[0]})` }}
+              role="img"
+              aria-label={`${details.title} – ${content.ui.discipline}`}
             />
             <div className="absolute inset-0 bg-black/25 pointer-events-none z-10" />
             <div className="absolute bottom-6 left-6 z-20 font-mono text-[10px] text-[#908e8b] tracking-wider uppercase select-none">
@@ -141,6 +144,8 @@ export default function ServicePageClient({ serviceId }) {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{ backgroundImage: `url(${details.images[1]})` }}
+              role="img"
+              aria-label={`${details.title} – ${content.ui.execution}`}
             />
             <div className="absolute inset-0 bg-black/25 pointer-events-none z-10" />
             <div className="absolute bottom-6 left-6 z-20 font-mono text-[10px] text-[#908e8b] tracking-wider uppercase select-none">
@@ -153,6 +158,8 @@ export default function ServicePageClient({ serviceId }) {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{ backgroundImage: `url(${details.images[2]})` }}
+              role="img"
+              aria-label={`${details.title} – ${content.ui.outcome}`}
             />
             <div className="absolute inset-0 bg-black/25 pointer-events-none z-10" />
             <div className="absolute bottom-6 left-6 z-20 font-mono text-[10px] text-[#908e8b] tracking-wider uppercase select-none">
@@ -190,6 +197,8 @@ export default function ServicePageClient({ serviceId }) {
 
         </div>
       </section>
+
+      <Faq serviceId={serviceId} />
 
       <Footer />
     </div>

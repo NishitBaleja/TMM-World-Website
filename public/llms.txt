@@ -1,0 +1,29 @@
+# TMMWORLD
+
+> TMMWORLD (also written TMM-WORLD) is a brand building, web development and social media management agency based in Jamnagar, Gujarat, India. It was founded in 2021 by Nishit Baleja and works with businesses and individuals in India and worldwide. All work is custom-built; the agency does not use templates.
+
+## Key facts
+
+- Name: TMMWORLD (TMM-WORLD)
+- Type: Brand building, web development and social media management agency
+- Founded: 2021
+- Founder & CEO: Nishit Baleja
+- Address: 306, Neo Square, Pandit Nehru Marg, Indradeep Society, Jamnagar, Gujarat 361006, India
+- Serves: Jamnagar, Gujarat, India and international clients
+- Email: support@tmm-world.com
+- WhatsApp: +91 63528 67550 (https://wa.me/916352867550)
+- Instagram: https://instagram.com/tmmworldd
+- Website languages: English, French
+
+## Services
+
+- [Brand Building](https://tmm-world.com/services/brand-building): Visual identity, signature typography, colour palettes, digital brand assets, design systems and brand guidelines. Process: discovery & audit, identity architecture, design system deployment, brand governance.
+- [Web Development](https://tmm-world.com/services/web-development): Custom websites and web applications built with Next.js, WebGL and custom animation, plus backends, databases and cloud deployment. Process: systems engineering, interface craft, performance optimisation, deployment & scale.
+- [Social Media Management](https://tmm-world.com/services/social-media-management): Content strategy and visual direction, photography, video and copy production, analytics-led scheduling and community growth. Process: narrative design, production & curation, distribution strategy, community nurturing.
+
+## Pages
+
+- [Home](https://tmm-world.com/): Overview of TMMWORLD, its philosophy, services and FAQs
+- [Expertise](https://tmm-world.com/expertise): All services and methodology
+- [Company](https://tmm-world.com/company): About the company, founder, team and office location
+- [Sitemap](https://tmm-world.com/sitemap.xml)

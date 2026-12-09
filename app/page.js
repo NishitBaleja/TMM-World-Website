@@ -7,10 +7,25 @@ import Footer from "@/components/global/Footer";
 import MainBackground from "@/components/global/MainBackground";
 import CustomLoader from "@/components/global/CustomLoader";
 import LiquidLensDistortion from "@/components/global/LiquidLensDistortion";
+import Faq from "@/components/global/Faq";
+import JsonLd from "@/components/global/JsonLd";
+import { siteContent } from "@/lib/content";
+import { getHomeFaqs } from "@/lib/faq";
+import { SITE_URL, BUSINESS, graph, webPageSchema, faqSchema } from "@/lib/seo";
+
+const homeSchema = graph(
+  webPageSchema({
+    url: SITE_URL,
+    name: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
+    description: BUSINESS.description,
+  }),
+  faqSchema(getHomeFaqs(siteContent), SITE_URL)
+);
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeSchema} />
       <CustomLoader />
       <LiquidLensDistortion lensRadius={200} maxDistort={48} speedFactor={18}>
         <MainBackground />
@@ -24,6 +39,7 @@ export default function Home() {
             <Projects />
             <div className="h-28 md:h-[25vh]" />
             <Company />
+            <Faq />
           </main>
           <Footer />
         </div>

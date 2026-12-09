@@ -2,20 +2,41 @@ import "./globals.css";
 import SmoothScroll from "@/components/global/SmoothScroll";
 import PageTransition from "@/components/global/PageTransition";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import JsonLd from "@/components/global/JsonLd";
+import {
+  SITE_URL,
+  SITE_NAME,
+  BUSINESS,
+  KEYWORDS,
+  graph,
+  organizationSchema,
+  founderSchema,
+  websiteSchema,
+} from "@/lib/seo";
 
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "TMMWORLD",
-    template: "%s | TMMWORLD Brand Building & Web Development"
+    default: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
+    template: "%s | TMMWORLD",
   },
-  description: "TMMWORLD is a brand building and web development agency in Jamnagar. We help businesses and people build brands, custom software architectures, and scalable digital systems.",
-  metadataBase: new URL("https://tmm-world.com"),
+  description: BUSINESS.description,
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: BUSINESS.founder, url: `${SITE_URL}/company` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "business",
   alternates: {
-    canonical: "/"
+    canonical: "/",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
     shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
   },
@@ -25,24 +46,30 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "TMMWORLD",
-    description: "TMMWORLD is a brand building and web development agency in Jamnagar. We help businesses and people build brands, custom software architectures, and scalable digital systems.",
-    url: "https://tmm-world.com",
-    siteName: "TMMWORLD",
-    locale: "en_US",
+    title: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
+    description: BUSINESS.description,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    alternateLocale: ["fr_FR"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "TMMWORLD | Brand Building & Web Development Agency in Jamnagar",
-    description: "TMMWORLD is a brand building and web development agency in Jamnagar. We help businesses and people build brands, custom software architectures, and scalable digital systems.",
-  }
+    description: BUSINESS.description,
+  },
+  // Local / geo signals
+  other: {
+    "geo.region": "IN-GJ",
+    "geo.placename": "Jamnagar",
+  },
 };
 
 export const viewport = {
@@ -59,52 +86,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        {/* Schema.org Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "TMMWORLD",
-              "url": "https://tmm-world.com",
-              "logo": "https://tmm-world.com/images/tmm-world-logo.webp",
-              "description": "TMMWORLD is an elite brand building and software engineering collective crafting resilient cloud architectures, high-fidelity WebGL frontends, and custom machine learning pipelines.",
-              "address": [
-                {
-                  "@type": "PostalAddress",
-                  "addressLocality": "Jamnagar",
-                  "addressRegion": "Gujarat",
-                  "addressCountry": "IN",
-                  "postalCode": "361006"
-                }
-              ],
-              "founder": {
-                "@type": "Person",
-                "name": "Nitish Baleja"
-              },
-              "sameAs": [
-                "https://instagram.com/itstmmworld"
-              ]
-            })
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "TMMWORLD",
-              "url": "https://tmm-world.com",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://tmm-world.com/expertise?search={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
-            })
-          }}
-        />
+        <JsonLd data={graph(organizationSchema(), founderSchema(), websiteSchema())} />
       </head>
       <body
         className="min-h-full flex flex-col bg-[#080808] text-[#e6e4e2] selection:bg-[#d4c3b3] selection:text-black"
